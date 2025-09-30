@@ -1,0 +1,20 @@
+/* body {
+	overflow: hidden;
+	background: black;
+} */
+body {
+  /* Remove default margins/padding to ensure full-screen coverage */
+  margin: 0;
+  padding: 0;
+  
+  /* Set background for the neon effect */
+  background: black;
+  
+  /* Remove scrollbars that might appear due to overflow */
+  overflow: hidden;
+}
+
+#canvas-club {
+  /* Ensure the canvas is treated as a block element */
+  display: block;
+}
