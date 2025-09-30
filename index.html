@@ -9,6 +9,24 @@
 <body>
     <canvas id="canvas-club"></canvas>
 
+    <div id="controls">
+        <div class="control-group">
+            <label for="speedSlider">Speed</label>
+            <input type="range" id="speedSlider" min="2" max="10" step="0.5" value="4.5">
+        </div>
+        
+        <div class="control-group">
+            <label for="sizeSlider">Size</label>
+            <input type="range" id="sizeSlider" min="1" max="5" step="0.5" value="2">
+        </div>
+
+        <input type="color" id="colorPicker" value="#00ffff" title="Select Drop Color">
+
+        <button id="randomColorToggle" title="Toggle Random Color Mode">🌈</button>
+
+        <button id="soundToggle" title="Toggle Rain Sound">🔇</button>
+    </div>
+
     <audio id="dropSound" preload="auto">
         <source src="raindrop.mp3" type="audio/mpeg">
     </audio>

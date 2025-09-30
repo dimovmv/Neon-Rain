@@ -1,7 +1,3 @@
-/* body {
-	overflow: hidden;
-	background: black;
-} */
 body {
   /* Remove default margins/padding to ensure full-screen coverage */
   margin: 0;
@@ -12,9 +8,104 @@ body {
   
   /* Remove scrollbars that might appear due to overflow */
   overflow: hidden;
+
+  /* Use flex to position controls */
+  display: flex;
 }
 
 #canvas-club {
-  /* Ensure the canvas is treated as a block element */
   display: block;
+}
+
+/* --- Controls Styling --- */
+#controls {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+  flex-direction: column; 
+  align-items: flex-end;
+
+  /* Auto-Hide Logic: low opacity by default, smooth transition */
+  opacity: 0.1; 
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Controls become fully visible on hover */
+#controls:hover {
+  opacity: 1;
+}
+
+#controls button, 
+#colorPicker,
+.control-group {
+  /* Common styles for all controls */
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 5px;
+  font-size: 1.2em;
+  transition: background 0.2s, border-color 0.2s;
+  display: flex; 
+  align-items: center;
+}
+
+#controls button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.control-group {
+    flex-direction: column;
+    padding: 5px 10px;
+    font-size: 0.8em;
+    min-width: 120px;
+    align-items: flex-start;
+}
+
+.control-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Style the range slider */
+input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    background: transparent;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background: #00ffff;
+  cursor: pointer;
+  margin-top: -5px; 
+}
+
+/* Style the color picker */
+#colorPicker {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: none;
+  background: transparent;
+}
+#colorPicker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+#colorPicker::-webkit-color-swatch {
+  border: 2px solid white;
+  border-radius: 5px;
+}
+#colorPicker::-moz-color-swatch {
+  border: 2px solid white;
+  border-radius: 5px;
 }
